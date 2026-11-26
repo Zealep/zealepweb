@@ -256,8 +256,10 @@
     clearTimeout(qTimer);
     qTimer = setTimeout(() => showQuote(q + 1), 6000);
   }
-  $$('.qbtn').forEach(b => b.addEventListener('click', () => showQuote(q + +b.dataset.q)));
-  showQuote(0);
+  if (quotes.length && qbar) {
+    $$('.qbtn').forEach(b => b.addEventListener('click', () => showQuote(q + +b.dataset.q)));
+    showQuote(0);
+  }
 
   /* ── Chips (selección simple o múltiple) ── */
   $$('.chips').forEach(g => {
