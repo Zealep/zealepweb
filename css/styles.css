@@ -1,19 +1,19 @@
 /* Zealep — sitio web. Tokens del sistema de marca "Modernist": plano, 2px, cero radios, un solo acento (paleta Petróleo).
    Para cambiar de paleta basta con editar los colores de este bloque. */
 :root {
-  --bg: #f2f4f3;
-  --surface: #e6eae8;
-  --ink: #101816;
-  --accent: #08806d;
-  --accent-600: #06725f;
-  --accent-700: #034d40;
+  --bg: #f2f5f2;
+  --surface: #e4ebe5;
+  --ink: #0e1a12;
+  --accent: #1e6b3c;
+  --accent-600: #195a32;
+  --accent-700: #0f3d22;
   --divider: color-mix(in srgb, var(--ink) 40%, transparent);
-  --n-300: #d0d7d4;
-  --n-400: #b0b9b5;
-  --n-600: #73807b;
-  --n-700: #57625e;
-  --n-800: #3b4441;
-  --n-900: #242c2a;
+  --n-300: #cfd8d1;
+  --n-400: #afbab2;
+  --n-600: #728077;
+  --n-700: #56635a;
+  --n-800: #3a453d;
+  --n-900: #232d26;
   --font: "Archivo", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --wide: 125%; /* ancho de los titulares (Archivo ancho) */
