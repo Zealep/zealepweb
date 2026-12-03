@@ -12,6 +12,14 @@
   $$('[data-split]').forEach(el => {
     let i = 0;
     [...el.childNodes].forEach(node => {
+      if (node.nodeName === 'EM') {
+        // Palabra resaltada: se anima igual que las demás, conservando su <em>
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.innerHTML = `<span style="--i:${i++}"><em>${node.textContent}</em></span>`;
+        node.replaceWith(w);
+        return;
+      }
       if (node.nodeType !== 3) {
         // Un elemento pegado a la última palabra (p. ej. el cuadro rojo) viaja con ella
         const prev = node.previousSibling;
