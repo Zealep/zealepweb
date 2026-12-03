@@ -672,12 +672,26 @@ a.c-card:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent
 
 /* ── Footer ── */
 .footer { padding: 72px 0 0; overflow: hidden; }
-.footer-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
-.footer-claim { font-size: clamp(24px, 2.5vw, 36px); font-weight: 700; letter-spacing: -.03em; line-height: 1; max-width: 420px; }
-.footer-cols { display: flex; gap: 56px; flex-wrap: wrap; font-size: 15px; }
-.footer-cols div { display: flex; flex-direction: column; gap: 8px; }
-.footer-cols .eyebrow { font-size: 12px; letter-spacing: .08em; }
-.footer-cols a:hover, .to-top:hover { color: var(--accent); }
+.footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 60%, transparent), transparent); }
+.footer { position: relative; }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px clamp(40px, 6vw, 96px); align-items: start; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.footer-mark img { height: 32px; width: auto; }
+.footer-claim { font-size: 16px; line-height: 1.5; color: var(--n-400); max-width: 34ch; }
+.footer-status { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border-radius: var(--r-pill); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-size: 13px; font-weight: 600; color: var(--accent); }
+.footer-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: ping 1.8s ease-out infinite; }
+.footer-social { display: flex; gap: 8px; }
+.footer-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line-dark); color: var(--n-300); transition: color .3s, border-color .3s, background .3s; }
+.footer-social a:hover { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+.footer-social svg, .footer-contact svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.footer-cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 32px 48px; font-size: 15px; }
+.footer-cols div { display: flex; flex-direction: column; gap: 12px; }
+.footer-cols .eyebrow { font-size: 12px; letter-spacing: .08em; margin-bottom: 4px; }
+.footer-cols a, .footer-cols span:not(.eyebrow) { color: var(--n-300); transition: color .2s; }
+.footer-contact a, .footer-contact span:not(.eyebrow) { display: inline-flex; align-items: flex-start; gap: 10px; }
+.footer-contact svg { margin-top: 2px; color: var(--accent); }
+.footer-cols a:hover { color: var(--accent); }
+@media (max-width: 900px) { .footer-top { grid-template-columns: 1fr; } .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-contact { grid-column: 1 / -1; } }
 /* Cierre: wordmark tipo marca de agua que se hunde en el borde inferior */
 .footer-logo { position: relative; aspect-ratio: 4.535; margin-top: clamp(40px, 6vw, 80px); overflow: hidden; pointer-events: none; }
 .footer-word { position: absolute; left: 0; top: 0; width: 95%; aspect-ratio: 136.76 / 36.91; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 20%, transparent) 10%, color-mix(in srgb, var(--bg) 3%, transparent) 85%); -webkit-mask: url(../logo/svg/zealep-wordmark.svg) center / contain no-repeat; mask: url(../logo/svg/zealep-wordmark.svg) center / contain no-repeat; transform: translateY(40%); opacity: 0; transition: transform 1.4s var(--ease-out), opacity 1.2s; }
@@ -685,7 +699,13 @@ a.c-card:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent
 .footer-logo.is-in .footer-word { transform: none; opacity: 1; }
 .footer-logo.is-in .footer-sq { transform: scale(1); }
 
-.footer-bottom { margin-top: clamp(40px, 6vw, 72px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line-dark); padding-top: 20px; font-size: 13px; color: var(--n-400); }
+.footer-bottom { margin-top: clamp(48px, 6vw, 80px); display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; border-top: 1px solid var(--line-dark); padding-top: 22px; font-size: 13px; color: var(--n-400); }
+.footer-made { display: inline-flex; align-items: center; gap: 8px; }
+.footer-made::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+.to-top { display: inline-flex; align-items: center; gap: 10px; color: var(--n-300); transition: color .2s; }
+.to-top i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-dark); font-style: normal; transition: background .3s, color .3s, border-color .3s, translate .4s var(--ease-out); }
+.to-top:hover { color: var(--accent); }
+.to-top:hover i { background: var(--accent); border-color: var(--accent); color: var(--ink); translate: 0 -3px; }
 
 /* ── WhatsApp ── */
 .wa { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 56px; height: 56px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); border-radius: 50%; box-shadow: var(--shadow-md); transition: box-shadow .3s, translate .3s var(--ease-out), opacity .4s, scale .4s var(--ease-out); opacity: 0; scale: .6; pointer-events: none; }
