@@ -118,9 +118,9 @@
   }
 
   /* ── Marquee: duplicado sin cortes, reacciona a la velocidad del scroll ── */
-  const track = $('.marquee-track');
-  track.innerHTML += track.innerHTML;
-  let mx = 0, dir = 1, vel = 0, lastY = scrollY;
+  // Cada fila se duplica para un bucle continuo; data-dir="-1" la mueve en sentido contrario
+  const tracks = $$('.marquee-track').map(el => { el.innerHTML += el.innerHTML; return { el, x: 0, s: +el.dataset.dir || 1 }; });
+  let dir = 1, vel = 0, lastY = scrollY;
 
   /* ── Ruta Zealep ── */
   const ruta = $('#ruta'), rTrack = $('.ruta-track');
@@ -173,10 +173,13 @@
     $('.hero').style.setProperty('--sy', Math.min(y, vh));
 
     if (!reduce) {
-      mx -= (0.6 + Math.min(Math.abs(vel) * .35, 14)) * dir;
-      const half = track.scrollWidth / 2;
-      if (mx <= -half) mx += half; if (mx > 0) mx -= half;
-      track.style.transform = `translate3d(${mx}px,0,0) skewX(${clamp(-vel * .25, -8, 8)}deg)`;
+      const step = (0.6 + Math.min(Math.abs(vel) * .35, 14)) * dir, skew = clamp(-vel * .25, -8, 8);
+      tracks.forEach(t => {
+        t.x -= step * t.s;
+        const half = t.el.scrollWidth / 2;
+        if (t.x <= -half) t.x += half; if (t.x > 0) t.x -= half;
+        t.el.style.transform = `translate3d(${t.x}px,0,0) skewX(${skew * t.s}deg)`;
+      });
     }
 
     words.forEach(w => {
@@ -219,7 +222,7 @@
       cur.classList.toggle('is-hover', !!t.closest('a, button, .service, .tech-card'));
       const zone = t.closest('[data-cursor]');
       cur.classList.toggle('is-light', zone?.dataset.cursor === 'light');
-      cur.classList.toggle('is-red', zone?.dataset.cursor === 'ink' || !!t.closest('.marquee, .quotes, .btn-primary'));
+      cur.classList.toggle('is-red', zone?.dataset.cursor === 'ink' || !!t.closest('.quotes, .btn-primary'));
     });
     document.addEventListener('mouseleave', () => cur.classList.add('is-hidden'));
     document.addEventListener('mouseenter', () => cur.classList.remove('is-hidden'));
