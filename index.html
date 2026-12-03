@@ -326,19 +326,42 @@
       <h2 data-split>Tecnología que dura</h2>
       <p data-reveal>Elegimos herramientas probadas y con comunidad, para que tu producto sea fácil de mantener y de escalar.</p>
     </div>
-    <ul class="stack-grid" data-stagger>
-      <li data-reveal><b>React</b><small>Web</small></li>
-      <li data-reveal><b>Next.js</b><small>Web</small></li>
-      <li data-reveal><b>Flutter</b><small>Móvil</small></li>
-      <li data-reveal><b>React Native</b><small>Móvil</small></li>
-      <li data-reveal><b>Node.js</b><small>Backend</small></li>
-      <li data-reveal><b>Python</b><small>Backend · IA</small></li>
-      <li data-reveal><b>PostgreSQL</b><small>Datos</small></li>
-      <li data-reveal><b>AWS</b><small>Nube</small></li>
-      <li data-reveal><b>Docker</b><small>DevOps</small></li>
-      <li data-reveal><b>LLMs</b><small>IA</small></li>
-      <li data-reveal><b>Stripe</b><small>Pagos</small></li>
-      <li data-reveal><b>Figma</b><small>Diseño</small></li>
+    <div class="tech" data-stagger>
+      <article class="tech-card" data-reveal>
+        <span class="tech-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <h3>Web</h3><p>Sitios y plataformas rápidas, con buen posicionamiento en buscadores.</p>
+        <ul><li>React</li><li>Next.js</li></ul>
+      </article>
+      <article class="tech-card" data-reveal>
+        <span class="tech-ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+        <h3>Móvil</h3><p>Una sola base de código para iOS y Android, con experiencia nativa.</p>
+        <ul><li>Flutter</li><li>React Native</li></ul>
+      </article>
+      <article class="tech-card" data-reveal>
+        <span class="tech-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
+        <h3>Backend</h3><p>APIs seguras y lógica de negocio hecha a la medida de tus procesos.</p>
+        <ul><li>Node.js</li><li>Python</li></ul>
+      </article>
+      <article class="tech-card" data-reveal>
+        <span class="tech-ico"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12a3.5 3.5 0 0 0 1 7Z"/></svg></span>
+        <h3>Datos y nube</h3><p>Infraestructura y bases de datos que crecen junto con tu negocio.</p>
+        <ul><li>PostgreSQL</li><li>AWS</li><li>Docker</li></ul>
+      </article>
+      <article class="tech-card" data-reveal>
+        <span class="tech-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg></span>
+        <h3>Inteligencia artificial</h3><p>Asistentes, automatización de tareas y análisis de datos con IA.</p>
+        <ul><li>LLMs</li><li>Python</li></ul>
+      </article>
+      <article class="tech-card" data-reveal>
+        <span class="tech-ico"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>
+        <h3>Producto</h3><p>Diseño de interfaces y cobros en línea listos para tus clientes.</p>
+        <ul><li>Figma</li><li>Stripe</li></ul>
+      </article>
+    </div>
+    <ul class="tech-promises" data-reveal>
+      <li><i></i>Tecnologías estándar del mercado</li>
+      <li><i></i>El código y los accesos son tuyos</li>
+      <li><i></i>Fácil de mantener por cualquier equipo</li>
     </ul>
   </div>
 </section>
@@ -436,7 +459,7 @@
   <div class="est" data-reveal>
     <div class="est-form">
       <fieldset>
-        <legend>1 · ¿Qué quieres construir?</legend>
+        <legend><b>1</b>¿Qué quieres construir?</legend>
         <div class="chips" data-group="type">
           <button type="button" class="chip is-on" data-v="3">Landing / web</button>
           <button type="button" class="chip" data-v="8">App móvil</button>
@@ -446,7 +469,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend>2 · ¿Qué tan grande?</legend>
+        <legend><b>2</b>¿Qué tan grande?</legend>
         <div class="chips" data-group="size">
           <button type="button" class="chip is-on" data-v="1">MVP</button>
           <button type="button" class="chip" data-v="1.6">Producto completo</button>
@@ -454,7 +477,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend>3 · Extras</legend>
+        <legend><b>3</b>Extras <small>opcional</small></legend>
         <div class="chips" data-group="extra" data-multi>
           <button type="button" class="chip" data-v="1">Pagos en línea</button>
           <button type="button" class="chip" data-v="2">Integraciones</button>
@@ -465,11 +488,13 @@
       </fieldset>
     </div>
     <div class="est-out dark" data-cursor="light">
-      <span class="eyebrow">Estimación</span>
+      <div class="est-top"><span class="eyebrow">Tu estimación</span><span class="est-sum">Landing / web · MVP</span></div>
       <div class="est-weeks"><b class="est-num">3–4</b><span>semanas hasta producción</span></div>
+      <p class="est-date">Si empezamos hoy, estaría listo cerca del <b>—</b></p>
       <div class="est-bar" aria-hidden="true">
         <span style="--w:12%"><i>Req.</i></span><span style="--w:18%"><i>Diseño</i></span><span style="--w:55%"><i>Desarrollo</i></span><span style="--w:15%"><i>Entrega</i></span>
       </div>
+      <ul class="est-legend" aria-hidden="true"><li><i></i>Requerimiento</li><li><i></i>Diseño</li><li><i></i>Desarrollo</li><li><i></i>Entrega</li></ul>
       <p class="est-note">Estimación orientativa. Incluye diseño, desarrollo, pruebas y publicación. El acompañamiento sigue después.</p>
       <a href="#contacto" class="btn btn-primary btn-lg est-go magnetic">Quiero esta estimación <span class="arr">→</span></a>
     </div>
@@ -478,16 +503,24 @@
 
 <!-- ───────── FAQ ───────── -->
 <section id="faq" class="section wrap faq-sec">
-  <div class="section-head">
-    <h2 data-split>Preguntas frecuentes</h2>
-    <p data-reveal>Lo que casi todos nos preguntan antes de empezar.</p>
-  </div>
-  <div class="faq" data-stagger>
-    <div class="qa" data-reveal><button class="qa-q" aria-expanded="false">¿Cuánto cuesta un proyecto?<i></i></button><div class="qa-a"><div><p>Depende del alcance. En la etapa de requerimiento te entregamos una cotización cerrada por fases, para que sepas exactamente qué pagas y qué recibes en cada una.</p></div></div></div>
-    <div class="qa" data-reveal><button class="qa-q" aria-expanded="false">¿El código es mío?<i></i></button><div class="qa-a"><div><p>Sí. Al finalizar te entregamos el repositorio, la documentación y los accesos. No hay dependencia con nosotros.</p></div></div></div>
-    <div class="qa" data-reveal><button class="qa-q" aria-expanded="false">¿Puedo ver avances durante el desarrollo?<i></i></button><div class="qa-a"><div><p>Cada dos semanas hacemos una demo con lo construido. Puedes probarlo, opinar y ajustar prioridades sobre la marcha.</p></div></div></div>
-    <div class="qa" data-reveal><button class="qa-q" aria-expanded="false">¿Dónde están y con quién trabajan?<i></i></button><div class="qa-a"><div><p>Estamos en San Borja, Lima. Trabajamos con empresas de todo el Perú y del extranjero, en persona o de forma remota, con videollamadas y herramientas compartidas para que sigas el proyecto en tiempo real.</p></div></div></div>
-    <div class="qa" data-reveal><button class="qa-q" aria-expanded="false">¿Qué pasa después de la entrega?<i></i></button><div class="qa-a"><div><p>Seguimos contigo: soporte, monitoreo y nuevas funciones. Puedes elegir un plan mensual o pedir mejoras puntuales.</p></div></div></div>
+  <div class="faq-layout">
+    <aside class="faq-aside">
+      <h2 data-split>Preguntas frecuentes</h2>
+      <p data-reveal>Lo que casi todos nos preguntan antes de empezar.</p>
+      <div class="faq-help" data-reveal>
+        <b>¿Otra pregunta?</b>
+        <span>Escríbenos y te respondemos en menos de 24 horas.</span>
+        <a href="https://wa.me/51994339535?text=Hola%20Zealep%2C%20tengo%20una%20pregunta" target="_blank" rel="noopener" class="btn btn-primary">Preguntar por WhatsApp <span class="arr">→</span></a>
+      </div>
+    </aside>
+    <div class="faq" data-stagger>
+      <div class="qa" data-reveal><button class="qa-q" aria-expanded="false"><small>01</small>¿Cuánto cuesta un proyecto?<i></i></button><div class="qa-a"><div><p>Depende del alcance. En la etapa de requerimiento te entregamos una cotización cerrada por fases, para que sepas exactamente qué pagas y qué recibes en cada una.</p></div></div></div>
+      <div class="qa" data-reveal><button class="qa-q" aria-expanded="false"><small>02</small>¿Cuánto tiempo toma?<i></i></button><div class="qa-a"><div><p>Depende del tamaño del proyecto. Con el <a href="#estimador">estimador</a> tienes una idea al instante, y en la etapa de requerimiento te damos un cronograma por fases.</p></div></div></div>
+      <div class="qa" data-reveal><button class="qa-q" aria-expanded="false"><small>03</small>¿El código es mío?<i></i></button><div class="qa-a"><div><p>Sí. Al finalizar te entregamos el repositorio, la documentación y los accesos. No hay dependencia con nosotros.</p></div></div></div>
+      <div class="qa" data-reveal><button class="qa-q" aria-expanded="false"><small>04</small>¿Puedo ver avances durante el desarrollo?<i></i></button><div class="qa-a"><div><p>Cada dos semanas hacemos una demo con lo construido. Puedes probarlo, opinar y ajustar prioridades sobre la marcha.</p></div></div></div>
+      <div class="qa" data-reveal><button class="qa-q" aria-expanded="false"><small>05</small>¿Dónde están y con quién trabajan?<i></i></button><div class="qa-a"><div><p>Estamos en San Borja, Lima. Trabajamos con empresas de todo el Perú y del extranjero, en persona o de forma remota, con videollamadas y herramientas compartidas para que sigas el proyecto en tiempo real.</p></div></div></div>
+      <div class="qa" data-reveal><button class="qa-q" aria-expanded="false"><small>06</small>¿Qué pasa después de la entrega?<i></i></button><div class="qa-a"><div><p>Seguimos contigo: soporte, monitoreo y nuevas funciones. Puedes elegir un plan mensual o pedir mejoras puntuales.</p></div></div></div>
+    </div>
   </div>
 </section>
 

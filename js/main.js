@@ -285,6 +285,12 @@
     const parts = [.12, .18, dev, .15];
     const sum = parts.reduce((a, b) => a + b, 0);
     estBar.forEach((s, i) => s.style.setProperty('--w', (parts[i] / sum) * 100 + '%'));
+    // Resumen de lo elegido y fecha aproximada de entrega (tomando el extremo alto del rango)
+    const picked = g => $$(`[data-group="${g}"] .chip.is-on`, est).map(c => c.textContent);
+    const nExtras = picked('extra').length;
+    $('.est-sum').textContent = [...picked('type'), ...picked('size'), nExtras ? `${nExtras} extra${nExtras > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+    const end = new Date(Date.now() + hi * 7 * 864e5);
+    $('.est-date b').textContent = end.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
     return { lo, hi };
   }
   est.addEventListener('change', estimate);
