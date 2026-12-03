@@ -208,10 +208,10 @@
     addEventListener('mousemove', e => {
       x = e.clientX; y = e.clientY;
       const t = e.target;
-      cur.classList.toggle('is-hover', !!t.closest('a, button, .service, .stack-grid li'));
+      cur.classList.toggle('is-hover', !!t.closest('a, button, .service, .tech-card'));
       const zone = t.closest('[data-cursor]');
       cur.classList.toggle('is-light', zone?.dataset.cursor === 'light');
-      cur.classList.toggle('is-red', zone?.dataset.cursor === 'ink' || !!t.closest('.marquee, .quotes, .service-cta, .btn-primary'));
+      cur.classList.toggle('is-red', zone?.dataset.cursor === 'ink' || !!t.closest('.marquee, .quotes, .btn-primary'));
     });
     document.addEventListener('mouseleave', () => cur.classList.add('is-hidden'));
     document.addEventListener('mouseenter', () => cur.classList.remove('is-hidden'));
